@@ -1,90 +1,181 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Progate</title>
-  <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+  <title>競輪買い目予想エージェント</title>
   <link rel="stylesheet" type="text/css" href="stylesheet.css">
 </head>
 <body>
-  <header>
-    <div class="container">
-      <div class="header-left">
-        <img class="logo" src="https://prog-8.com/images/html/advanced/main_logo.png">
-      </div>
-      <span class="fa fa-bars menu-icon"></span>
-      <div class="header-right">
-        <a href="#">レッスン</a>
-        <a href="#">新規登録</a>
-        <a href="#" class="login">ログイン</a>
-      </div>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#">
+        <span class="brand-mark">K</span>
+        <span>競輪AIバリュー予想</span>
+      </a>
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="#app">予想する</a>
+        <a href="#workflow">構成</a>
+        <a href="#policy">方針</a>
+      </nav>
     </div>
   </header>
-  <div class="top-wrapper">
-    <div class="container">
-      <h1>LEARN TO CODE.<br>LEARN TO BE CREATIVE.</h1>
-      <p>Progateはオンラインプログラミング学習サービスです。<br>初心者にもやさしいスライドとレッスンで、ウェブサービスを作りながらプログラミングを学んでいきましょう。</p>
-      <div class="btn-wrapper">
-        <a href="#" class="btn signup">新規登録はこちら</a>
-        <p>or</p>
-        <a href="#" class="btn facebook"><span class="fa fa-facebook"></span>Facebookで登録</a>
-        <a href="#" class="btn twitter"><span class="fa fa-twitter"></span>Twitterで登録</a>
-      </div>
-    </div>
-  </div>
-  <div class="lesson-wrapper">
-    <div class="container">
-      <div class="heading">
-        <h2>Learn Where to Get Started!</h2>
-      </div>
-      <div class="lessons">
-        <div class="lesson">
-          <div class="lesson-icon">
-            <img src="https://prog-8.com/images/html/advanced/html.png">
-            <p>HTML & CSS</p>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Screenshot + Budget</p>
+          <h1>スクショと予算から、回収率重視の買い目を提案。</h1>
+          <p class="hero-lead">
+            レース画面のスクリーンショットを読み込み、公開情報・オッズ取得エージェントに接続できる前提で、
+            3連複・2車単・3連単の期待値を厳しめに判定するMVPです。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#app">MVPを試す</a>
+            <a class="button secondary" href="#workflow">エージェント構成を見る</a>
           </div>
-          <p class="text-contents">ウェブページの作成に使用される言語です。HTMLとCSSを組み合わせることで、静的なページを作り上げることができます。</p>
         </div>
-        <div class="lesson">
-          <div class="lesson-icon">
-            <img src="https://prog-8.com/images/html/advanced/jQuery.png">
-            <p>jQuery</p>
-          </div>
-          <p class="text-contents">素敵な動きを手軽に実装できるJavaScriptライブラリです。 アニメーション効果をつけたり、Ajax（エイジャックス）を使って外部ファイルを読み込んだりと色々なことができます。</p>
-        </div>
-        <div class="lesson">
-          <div class="lesson-icon">
-            <img src="https://prog-8.com/images/html/advanced/ruby.png">
-            <p>Ruby</p>
-          </div>
-          <p class="text-contents">オープンソースの動的なプログラミング言語で、 シンプルさと高い生産性を備えています。大きなWebアプリケーションから小さな日用ツールまで、さまざまなソフトウェアを作ることができます。</p>
-        </div>
-        <div class="lesson">
-          <div class="lesson-icon">
-            <img src="https://prog-8.com/images/html/advanced/php.png">
-            <p>PHP</p>
-          </div>
-          <p class="text-contents">HTMLだけではページの内容を変えることはできません。PHPはHTMLにプログラムを埋め込み、それを可能にします。</p>
+        <div class="hero-card" aria-label="出力例">
+          <span class="status-pill">回収率重視</span>
+          <h2>推奨例</h2>
+          <ul class="ticket-list compact">
+            <li><span>3連複 2-5-7</span><strong>500円</strong></li>
+            <li><span>2車単 5-2</span><strong>300円</strong></li>
+            <li><span>3連単 5-2-7</span><strong>100円</strong></li>
+          </ul>
+          <p class="muted">期待値が基準未満なら、予算を使い切らず見送りを返します。</p>
         </div>
       </div>
-      <div class="clear"></div>
-    </div>
-  </div>
-  <div class="message-wrapper">
-    <div class="container">
-      <div class="heading">
-        <h2>さぁ、あなたもProgateでプログラミングを学んでみませんか?</h2>
-        <h3>Let's learn to code, learn to be creative!</h3>
+    </section>
+
+    <section id="app" class="section">
+      <div class="container app-grid">
+        <form id="prediction-form" class="panel input-panel">
+          <div class="section-heading left">
+            <p class="eyebrow">Input</p>
+            <h2>スクショと予算を入力</h2>
+            <p>対応対象はレース画面スクショのみ。投票単位は100円、予算は使い切らない設計です。</p>
+          </div>
+
+          <label class="upload-box" for="screenshot">
+            <input id="screenshot" name="screenshot" type="file" accept="image/*" required>
+            <span class="upload-icon">+</span>
+            <span class="upload-title">スクリーンショットを選択</span>
+            <span class="upload-note">WINTICKET風の出走表画面を優先対応</span>
+          </label>
+
+          <div id="preview-wrap" class="preview-wrap hidden">
+            <img id="preview-image" alt="アップロードされたスクリーンショットのプレビュー">
+          </div>
+
+          <label class="field">
+            <span>予算</span>
+            <input id="budget" name="budget" type="number" min="100" step="100" value="3000" required>
+            <small>100円単位。期待値が低ければ未使用分を残します。</small>
+          </label>
+
+          <button class="button primary full-width" type="submit">エージェント分析を開始</button>
+          <p id="form-error" class="form-error" role="alert"></p>
+        </form>
+
+        <section class="panel result-panel" aria-live="polite">
+          <div class="section-heading left">
+            <p class="eyebrow">Output</p>
+            <h2>日本語レポート</h2>
+            <p>公開オッズが取得できない環境では、サンプル推定で画面挙動を確認できます。</p>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <span>まだ分析結果はありません</span>
+            <p>スクショをアップロードして予算を入力してください。</p>
+          </div>
+
+          <div id="loading-state" class="loading-state hidden">
+            <div class="spinner"></div>
+            <p>サブエージェントが分析中です...</p>
+          </div>
+
+          <div id="result" class="result hidden"></div>
+        </section>
       </div>
-      <span class="btn message">さっそく開発する</span>
-    </div>
-  </div>
-  <footer>
+    </section>
+
+    <section id="workflow" class="section muted-section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Agent Workflow</p>
+          <h2>サブエージェント構成</h2>
+          <p>ブラウザMVPでは進行表示と計算ロジックを実装し、API接続時は同じ入出力形式でバックエンドに差し替えられます。</p>
+        </div>
+        <div id="agent-steps" class="agent-grid">
+          <article class="agent-card" data-step="0">
+            <span>01</span>
+            <h3>スクショ解析</h3>
+            <p>開催場、レース番号、選手名、競走得点、天候を抽出します。</p>
+          </article>
+          <article class="agent-card" data-step="1">
+            <span>02</span>
+            <h3>レース特定</h3>
+            <p>OCR結果と公開出走表を照合して対象レースを特定します。</p>
+          </article>
+          <article class="agent-card" data-step="2">
+            <span>03</span>
+            <h3>公開情報収集</h3>
+            <p>直近成績、脚質、選手コメント、バンク傾向を集めます。</p>
+          </article>
+          <article class="agent-card" data-step="3">
+            <span>04</span>
+            <h3>オッズ取得</h3>
+            <p>3連複、2車単、3連単の公開オッズを取得します。</p>
+          </article>
+          <article class="agent-card" data-step="4">
+            <span>05</span>
+            <h3>展開予想</h3>
+            <p>人気選手が飛ぶ条件と人気薄の浮上条件を整理します。</p>
+          </article>
+          <article class="agent-card" data-step="5">
+            <span>06</span>
+            <h3>期待値・配分</h3>
+            <p>推定確率 x オッズで厳しめに購入候補を絞ります。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="policy" class="section">
+      <div class="container policy-grid">
+        <div class="section-heading left">
+          <p class="eyebrow">Policy</p>
+          <h2>MVPの判断ルール</h2>
+          <p>利益を保証するものではなく、公開情報にもとづく意思決定補助として表示します。</p>
+        </div>
+        <div class="rule-card">
+          <h3>購入基準</h3>
+          <ul>
+            <li>期待値1.20以上: 購入候補</li>
+            <li>期待値1.10から1.20: 少額候補</li>
+            <li>期待値1.10未満: 原則見送り</li>
+          </ul>
+        </div>
+        <div class="rule-card">
+          <h3>資金配分</h3>
+          <ul>
+            <li>3連複を中心に配分</li>
+            <li>2車単は展開読みが強い場合に採用</li>
+            <li>3連単は高期待値時のみ少額</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
     <div class="container">
-      <img src="https://prog-8.com/images/html/advanced/footer_logo.png">
-      <p>Learn to Code, Learn to be Creative.</p>
+      <p>20歳未満の投票は禁止されています。最終判断は自己責任で行い、余裕資金の範囲で利用してください。</p>
     </div>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
